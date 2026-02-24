@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zenity Shop - 100% Legit</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 70px 20px;
+    background: linear-gradient(90deg, #6a00ff, #9d00ff);
+    box-shadow: 0 0 50px rgba(157, 0, 255, 0.7);
+    animation: fadeDown 1s ease-out;
+}
+
+header h1 {
+    font-size: 3em;
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.badge {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 12px 25px;
+    background: #00ff88;
+    color: black;
+    font-weight: bold;
+    border-radius: 30px;
+    box-shadow: 0 0 20px #00ff88;
+    animation: pulse 2s infinite;
+}
+
+.section {
+    padding: 70px 20px;
+}
+
+h2 {
+    font-size: 2em;
+    color: #9d00ff;
+    margin-bottom: 40px;
+}
+
+/* ✅ GRILLE RESPONSIVE */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ✅ PC LARGE = 4 COLONNES */
+@media (min-width: 1200px) {
+    .card-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.card {
+    background: #1f1f1f;
+    padding: 25px;
+    border-radius: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(157, 0, 255, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(40px);
+}
+
+.card.show {
+    opacity: 1;
+    transform: translateY(0);
+    transition: 0.6s ease;
+}
+
+.card:hover {
+    box-shadow: 0 0 30px rgba(157, 0, 255, 0.8);
+}
+
+.card:active {
+    transform: scale(0.95);
+}
+
+.card h3 {
+    color: #9d00ff;
+}
+
+.btn {
+    position: relative;
+    display: inline-block;
+    margin-top: 60px;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #6a00ff, #9d00ff);
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 0 25px rgba(157, 0, 255, 0.6);
+}
+
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(157, 0, 255, 1);
+}
+
+/* Ripple Effect */
+.btn span {
+    position: absolute;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    transform: scale(0);
+    animation: ripple 0.6s linear;
+}
+
+@keyframes ripple {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0% { box-shadow: 0 0 15px #00ff88; }
+    50% { box-shadow: 0 0 35px #00ff88; }
+    100% { box-shadow: 0 0 15px #00ff88; }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+footer {
+    padding: 20px;
+    background: #111;
+    opacity: 0.7;
+    margin-top: 50px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>ZENITY SHOP</h1>
+    <p>🔥 Premium • Rapide • Sécurisé 🔥</p>
+    <div class="badge">💯 100% LEGIT</div>
+</header>
+
+<section class="section">
+    <h2>Nos Services</h2>
+
+    <div class="card-container">
+        <div class="card"><h3>🎨 Graphisme</h3><p>Logos, bannières, branding complet !</p></div>
+        <div class="card"><h3>🚀 Nitro Boost</h3><p>Boost ton serveur rapidement et personnalise ton profil au maximum !</p></div>
+        <div class="card"><h3>✨ Décoration Discord</h3><p>De belle décoration afin d'alimenter ton profil !</p></div>
+        <div class="card"><h3>🌐 Site Web</h3><p>Création professionnel et original !</p></div>
+        <div class="card"><h3>🤖 Bot Discord</h3><p>Bots personnalisés sur demande !</p></div>
+        <div class="card"><h3>🏰 Serveur Discord</h3><p>Serveur déjà tout fait !</p></div>
+        <div class="card"><h3>👤 Account Discord</h3><p>Accounts premium disponibles !</p></div>
+    </div>
+
+    <a href="https://discord.gg/zenity" class="btn" target="_blank">
+        🚀 Rejoindre le Discord
+    </a>
+</section>
+
+<footer>
+© 2026 Zenity Shop - Tous droits réservés
+</footer>
+
+<script>
+const cards = document.querySelectorAll('.card');
+
+function revealCards() {
+    cards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100){
+            card.classList.add('show');
+        }
+    });
+}
+
+window.addEventListener('scroll', revealCards);
+window.addEventListener('load', revealCards);
+
+/* Ripple Effect */
+const button = document.querySelector('.btn');
+button.addEventListener('click', function(e){
+    const circle = document.createElement('span');
+    const diameter = Math.max(this.clientWidth, this.clientHeight);
+    circle.style.width = circle.style.height = diameter + 'px';
+    circle.style.left = e.offsetX - diameter/2 + 'px';
+    circle.style.top = e.offsetY - diameter/2 + 'px';
+    this.appendChild(circle);
+    setTimeout(() => circle.remove(), 600);
+});
+</script>
+
+</body>
+</html>
